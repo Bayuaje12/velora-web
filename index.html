@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VELORA — Unduh APK Pemutar Musik Android</title>
-<meta name="description" content="Unduh VELORA v1.0.0 untuk Android. Pemutar musik dengan pengalaman YouTube Music yang bisa dipersonalisasi: lirik, unduhan offline, efek audio, Listen Together, dan banyak lagi.">
+<title>VELORA — Unduh untuk Android & Windows</title>
+<meta name="description" content="Unduh VELORA v1.0.0 untuk Android dan Windows. Pemutar musik dengan pengalaman YouTube Music yang bisa dipersonalisasi: lirik, unduhan offline, efek audio, Listen Together, dan banyak lagi.">
 <meta name="theme-color" content="#070a08">
 <meta property="og:title" content="VELORA — Musik dengan gayamu sendiri">
-<meta property="og:description" content="Unduh APK VELORA v1.0.0 untuk Android. Gratis, langsung dari perangkat.">
+<meta property="og:description" content="Unduh VELORA v1.0.0 untuk Android & Windows. Gratis, langsung dari perangkat.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" type="image/png" href="assets/logo.png">
@@ -251,7 +251,25 @@
   .dl-left h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:12px}
   .dl-left > p{color:var(--muted);font-size:15px;max-width:400px;margin-bottom:26px}
   .dl-btn{width:100%;padding:18px 26px;font-size:16.5px}
-  .dl-sub{display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:12px;color:#72857b;flex-wrap:wrap}
+  .dl-platforms{display:grid;gap:12px;margin:20px 0 14px}
+  .platform-card{
+    display:flex;align-items:center;gap:14px;padding:16px 16px;border-radius:18px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+    transition:transform .2s,background .2s,border-color .2s;
+  }
+  .platform-card:hover{transform:translateY(-2px);background:rgba(37,240,110,.07);border-color:rgba(37,240,110,.35)}
+  .picon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+  .picon svg{width:24px;height:24px}
+  .picon.android{background:rgba(61,220,132,.12);color:#7ee7a8;border:1px solid rgba(61,220,132,.2)}
+  .picon.windows{background:rgba(96,165,250,.12);color:#8ec5ff;border:1px solid rgba(96,165,250,.2)}
+  .ptxt{min-width:0}
+  .ptxt strong{display:block;font-family:'Sora',sans-serif;font-size:15px;font-weight:600}
+  .ptxt small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .parr{margin-left:auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--muted);flex:none}
+  .parr svg{width:18px;height:18px}
+  .win-note{margin-top:4px;font-size:12.8px;color:#9fb0a6;line-height:1.65;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.16);padding:12px 14px;border-radius:12px}
+  .win-note code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+  .dl-sub{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:12px;color:#72857b;flex-wrap:wrap}
   .dl-sub span{display:flex;align-items:center;gap:5px}
   .dl-sub svg{width:13px;height:13px;color:var(--accent)}
   .dl-right{padding:40px 44px}
@@ -391,20 +409,23 @@
     <div class="glow glow-b" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow reveal"><span class="dot">V</span> Rilis terbaru · Versi 1.0.0 untuk Android</span>
+        <span class="eyebrow reveal"><span class="dot">V</span> Rilis terbaru · Versi 1.0.0 · Android &amp; Windows</span>
         <h1 class="reveal">Musik dengan <span class="grad">gayamu sendiri.</span></h1>
-        <p class="lead reveal">VELORA adalah pemutar musik Android dengan pengalaman YouTube Music yang bisa dipersonalisasi — dari lirik dan terjemahan, unduhan offline, sampai efek suara dan tampilan yang benar-benar milikmu.</p>
+        <p class="lead reveal">VELORA adalah pemutar musik dengan pengalaman YouTube Music yang bisa dipersonalisasi — dari lirik dan terjemahan, unduhan offline, sampai efek suara dan tampilan yang benar-benar milikmu. Tersedia untuk Android, dan bisa dipakai di Windows lewat emulator Android.</p>
         <div class="hero-cta reveal">
           <a href="VELORA.apk" class="btn btn-primary" download="VELORA.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-            Unduh VELORA.apk
+            Unduh untuk Android
           </a>
-          <a href="#fitur" class="btn btn-ghost">Lihat fitur</a>
+          <a href="#windows" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3 10.2 4.3v7.1H3V5.3Zm0 13.4 7.2 1V12.6H3v6.1Zm7.9 1.1L21 21.3V12.6H10.9v7.2Zm0-15.6v7.2H21V2.7l-10.1 1.5Z"/></svg>
+            Unduh untuk Windows
+          </a>
         </div>
         <div class="hero-meta reveal">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Gratis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Android &amp; Windows (emulator)</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Tanpa akun Play Store</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Android 8.0+</span>
         </div>
         <p class="platform-note reveal">Ukuran 43,8 MB · Package <code>com.velora.app</code> · Developer Bayu</p>
       </div>
@@ -552,6 +573,12 @@
   <!-- DOWNLOAD -->
   <section id="unduh">
     <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Unduh VELORA</span>
+        <h2>Pilih perangkatmu.</h2>
+        <p>VELORA tersedia sebagai APK untuk Android. Pengguna Windows juga bisa memakainya lewat emulator Android.</p>
+      </div>
+
       <div class="dl-shell reveal">
         <div class="dl-grid">
           <div class="dl-left">
@@ -562,12 +589,39 @@
                 <p>v1.0.0 · com.velora.app</p>
               </div>
             </div>
-            <h2>Siap dipasang di HP-mu.</h2>
-            <p>Unduh file APK di bawah, lalu instal seperti aplikasi Android biasa. Tidak perlu registrasi atau langganan.</p>
-            <a href="VELORA.apk" class="btn btn-primary dl-btn" download="VELORA.apk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-              Unduh VELORA.apk · 43,8 MB
-            </a>
+            <h2>Siap dipasang.</h2>
+            <p>Pilih platform di bawah. File yang diunduh sama (APK resmi VELORA), aman dan ditandatangani.</p>
+
+            <div class="dl-platforms">
+              <a href="VELORA.apk" class="platform-card" download="VELORA.apk">
+                <span class="picon android" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 1 0-.66-.38l-1.86 3.23A8.24 8.24 0 0 0 12 8.1c-1.78 0-3.44.56-4.92 1.05L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A7.9 7.9 0 0 0 3 16v.75c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75V16a7.9 7.9 0 0 0-3.4-6.52ZM8.5 14a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm7 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM3.75 8.5c-.41 0-.75.34-.75.75v5.5a.75.75 0 0 0 1.5 0v-5.5c0-.41-.34-.75-.75-.75Zm16.5 0c-.41 0-.75.34-.75.75v5.5a.75.75 0 0 0 1.5 0v-5.5c0-.41-.34-.75-.75-.75ZM5.25 18c0 .41.34.75.75.75H8v2.5c0 .41.34.75.75.75h.5c.41 0 .75-.34.75-.75v-2.5h4v2.5c0 .41.34.75.75.75h.5c.41 0 .75-.34.75-.75v-2.5h2c.41 0 .75-.34.75-.75v-7H5.25v7Z"/></svg>
+                </span>
+                <span class="ptxt">
+                  <strong>Android</strong>
+                  <small>Unduh APK · Android 8.0+</small>
+                </span>
+                <span class="parr" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+                </span>
+              </a>
+
+              <a href="VELORA.apk" class="platform-card" id="windows" download="VELORA.apk">
+                <span class="picon windows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.3 10.2 4.3v7.1H3V5.3Zm0 13.4 7.2 1V12.6H3v6.1Zm7.9 1.1L21 21.3V12.6H10.9v7.2Zm0-15.6v7.2H21V2.7l-10.1 1.5Z"/></svg>
+                </span>
+                <span class="ptxt">
+                  <strong>Windows</strong>
+                  <small>Unduh APK + jalankan via emulator Android</small>
+                </span>
+                <span class="parr" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+                </span>
+              </a>
+            </div>
+
+            <p class="win-note"><strong>Catatan Windows:</strong> VELORA adalah aplikasi Android. Di Windows, unduh file APK lalu buka dengan emulator Android seperti <strong>BlueStacks</strong>, <strong>LDPlayer</strong>, atau <strong>NoxPlayer</strong>. Setelah emulator terpasang, cukup klik dua kali <code>VELORA.apk</code> untuk menginstalnya.</p>
+
             <div class="dl-sub">
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Ditandatangani &amp; terverifikasi</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Gratis</span>
@@ -584,7 +638,7 @@
               <div class="spec"><small>Ukuran</small><strong>43,8 MB (45.903.010 bytes)</strong></div>
               <div class="spec"><small>Versi</small><strong>1.0.0 (versionCode 1)</strong></div>
               <div class="spec"><small>Android minimal</small><strong>8.0 Oreo (API 26)</strong></div>
-              <div class="spec"><small>Target SDK</small><strong>Android 16 (API 36)</strong></div>
+              <div class="spec"><small>Untuk Windows</small><strong>Via emulator Android</strong></div>
               <div class="spec"><small>Developer</small><strong>Bayu · @xiao_bayu</strong></div>
             </div>
             <div class="hash">
@@ -599,9 +653,9 @@
             </div>
 
             <div class="steps">
-              <div class="step"><span class="num">1</span><p><strong>Ketuk tombol unduh.</strong> File <code>VELORA.apk</code> akan tersimpan di folder Download.</p></div>
-              <div class="step"><span class="num">2</span><p><strong>Buka file APK.</strong> Jika diminta, aktifkan izin <em>Instal aplikasi tidak dikenal</em> untuk browser atau pengelola file.</p></div>
-              <div class="step"><span class="num">3</span><p><strong>Instal dan buka VELORA.</strong> Login dengan Google/YouTube Music, atau pilih lanjut tanpa akun.</p></div>
+              <div class="step"><span class="num">1</span><p><strong>Android:</strong> unduh APK, buka file-nya, lalu izinkan instalasi dari sumber tidak dikenal jika diminta.</p></div>
+              <div class="step"><span class="num">2</span><p><strong>Windows:</strong> instal emulator Android (mis. BlueStacks/LDPlayer), lalu buka <code>VELORA.apk</code> di emulator.</p></div>
+              <div class="step"><span class="num">3</span><p><strong>Buka VELORA.</strong> Login dengan Google/YouTube Music, atau pilih lanjut tanpa akun.</p></div>
             </div>
             <div class="warn">Aplikasi ini dipasang di luar Google Play. Pastikan kamu mengunduh hanya dari halaman resmi ini dan mencocokkan SHA-256 di atas bila ragu.</div>
           </div>
@@ -629,6 +683,10 @@
         <details class="reveal">
           <summary>Kenapa HP menolak memasang APK-nya? <span class="plus">+</span></summary>
           <p>Android secara bawaan memblokir pemasangan dari sumber tidak dikenal. Saat membuka file APK, ikuti petunjuk untuk mengizinkan instalasi dari browser atau aplikasi pengelola file yang kamu pakai, lalu coba instal lagi.</p>
+        </details>
+        <details class="reveal">
+          <summary>Bisakah VELORA dipakai di Windows? <span class="plus">+</span></summary>
+          <p>Bisa. VELORA adalah aplikasi Android, jadi di Windows kamu bisa menjalankannya lewat emulator Android seperti <strong>BlueStacks</strong>, <strong>LDPlayer</strong>, atau <strong>NoxPlayer</strong>. Caranya: instal emulator, unduh file <code>VELORA.apk</code> dari tombol "Windows" di halaman ini, lalu buka/install APK tersebut di dalam emulator.</p>
         </details>
         <details class="reveal">
           <summary>Apakah VELORA terhubung dengan YouTube atau Google? <span class="plus">+</span></summary>
