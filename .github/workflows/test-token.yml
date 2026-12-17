@@ -1,0 +1,21 @@
+name: Test token refresh
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check refresh token
+        env:
+          VERCEL_REFRESH_TOKEN: ${{ secrets.VERCEL_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o resp.json -w "%{http_code}" -X POST "https://api.vercel.com/login/oauth/token" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_id=cl_HYyOPBNtFMfHhaUn9L4QPfTZz6TP47bp" \
+            --data-urlencode "grant_type=refresh_token" \
+            --data-urlencode "refresh_token=$VERCEL_REFRESH_TOKEN")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then cat resp.json; echo; else python3 -c 'import json,sys,os; d=json.load(open("resp.json")); print("ok token_type", d.get("token_type"), "expires_in", d.get("expires_in"), "new_refresh", bool(d.get("refresh_token")) and d.get("refresh_token") != os.environ["VERCEL_REFRESH_TOKEN"])'; fi
