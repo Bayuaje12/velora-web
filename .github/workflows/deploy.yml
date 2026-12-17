@@ -17,8 +17,24 @@ jobs:
         with:
           node-version: 22
 
+      - name: Refresh Vercel access token
+        id: auth
+        env:
+          VERCEL_REFRESH_TOKEN: ${{ secrets.VERCEL_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          resp=$(curl -sS -f -X POST "https://api.vercel.com/login/oauth/token" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_id=cl_HYyOPBNtFMfHhaUn9L4QPfTZz6TP47bp" \
+            --data-urlencode "grant_type=refresh_token" \
+            --data-urlencode "refresh_token=$VERCEL_REFRESH_TOKEN")
+          token=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])' <<<"$resp")
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          python3 -c 'import json,sys; d=json.load(sys.stdin); print("token_type:", d.get("token_type"), "| expires_in:", d.get("expires_in"), "| has_refresh:", bool(d.get("refresh_token")))' <<<"$resp"
+
       - name: Deploy to Vercel
         run: npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN" --scope="$VERCEL_SCOPE"
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ steps.auth.outputs.token }}
           VERCEL_SCOPE: team_FoXKxZ6rkYjZ6cSb1ZLWbdW8
