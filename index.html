@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA — Unduh APK Pemutar Musik Android</title>
+<meta name="description" content="Unduh VELORA v1.0.0 untuk Android. Pemutar musik dengan pengalaman YouTube Music yang bisa dipersonalisasi: lirik, unduhan offline, efek audio, Listen Together, dan banyak lagi.">
+<meta name="theme-color" content="#070a08">
+<meta property="og:title" content="VELORA — Musik dengan gayamu sendiri">
+<meta property="og:description" content="Unduh APK VELORA v1.0.0 untuk Android. Gratis, langsung dari perangkat.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a08;
+    --bg-soft:#0c110e;
+    --surface:#111813;
+    --surface-2:#162019;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#f2f7f3;
+    --muted:#93a69b;
+    --accent:#25f06e;
+    --accent-2:#9bffc4;
+    --accent-ink:#04170b;
+    --radius:22px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Sora','Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+
+  /* ── Nav ── */
+  header{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:rgba(7,10,8,.72);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
+  }
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:19px;letter-spacing:.04em}
+  .brand img{width:34px;height:34px;border-radius:50%}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{
+    padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:'Sora',sans-serif;font-weight:600;font-size:15px;
+    border-radius:999px;padding:13px 24px;border:1px solid transparent;
+    cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
+    white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{
+    background:linear-gradient(180deg,#3af584,#1fd863);
+    color:var(--accent-ink);
+    box-shadow:0 10px 30px -10px rgba(37,240,110,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(37,240,110,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .nav .btn{padding:10px 18px;font-size:14px}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer}
+  .menu-btn svg{width:20px;height:20px}
+
+  /* ── Hero ── */
+  .hero{position:relative;padding:76px 0 84px;overflow:hidden}
+  .hero .glow-a{width:620px;height:620px;background:rgba(37,240,110,.16);top:-220px;left:-160px}
+  .hero .glow-b{width:480px;height:480px;background:rgba(70,130,255,.10);bottom:-220px;right:-140px}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 14px 7px 9px;border-radius:999px;
+    background:rgba(37,240,110,.08);border:1px solid rgba(37,240,110,.22);
+    font-size:13px;font-weight:600;color:var(--accent-2);margin-bottom:22px;
+  }
+  .eyebrow .dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#3af584,#0f8a3c);display:grid;place-items:center;font-size:11px;color:#04170b;font-weight:800}
+  h1{font-size:clamp(40px,5.8vw,68px);font-weight:800}
+  h1 .grad{
+    background:linear-gradient(100deg,#c9ffdd 0%,#25f06e 55%,#0fbf58 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:var(--muted);font-size:17.5px;max-width:520px;margin:22px 0 32px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero-cta .btn-primary{padding:16px 28px;font-size:16px}
+  .hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13px}
+  .hero-meta span{display:flex;align-items:center;gap:7px}
+  .hero-meta svg{width:15px;height:15px;color:var(--accent)}
+  .platform-note{margin-top:14px;font-size:12.5px;color:#6f8278}
+
+  /* ── Phone mockup ── */
+  .stage{position:relative;display:flex;justify-content:center;min-height:540px;align-items:center}
+  .stage::before{
+    content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(37,240,110,.22),transparent 68%);
+    filter:blur(10px);
+  }
+  .phone{
+    position:relative;width:286px;border-radius:44px;padding:10px;
+    background:linear-gradient(160deg,#1c2620,#0a0e0b 60%);
+    border:1px solid var(--line-strong);
+    box-shadow:0 50px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04) inset;
+    transform:rotate(2.5deg);
+  }
+  .screen{
+    border-radius:35px;overflow:hidden;background:#0b100d;position:relative;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:82px;height:22px;border-radius:999px;background:#040605;z-index:5}
+  .app-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+  .app-brand{display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em}
+  .app-brand img{width:24px;height:24px;border-radius:50%}
+  .app-top .dots{color:#5f7268;font-size:18px;letter-spacing:2px;line-height:1}
+  .art{
+    margin:8px 18px 0;aspect-ratio:1/1;border-radius:22px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 15% 10%,rgba(255,255,255,.34),transparent 45%),
+      radial-gradient(90% 90% at 85% 85%,#25f06e 0%,transparent 55%),
+      linear-gradient(145deg,#123d2a 0%,#0c2f5e 48%,#3a1c62 100%);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.8);
+  }
+  .art::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-radial-gradient(circle at 50% 50%,transparent 0 16px,rgba(255,255,255,.055) 16px 17px);
+  }
+  .art .wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:rgba(7,10,8,.5);display:grid;place-items:center;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+  .art .wave img{width:52px;height:52px;border-radius:50%}
+  .track{padding:16px 20px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .track h4{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .track p{font-size:12px;color:var(--muted);margin-top:2px}
+  .heart{color:var(--accent);font-size:18px;line-height:1;margin-top:3px}
+  .progress{margin:12px 20px 0;height:4px;border-radius:99px;background:rgba(255,255,255,.1);position:relative}
+  .progress i{position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:99px;background:var(--accent)}
+  .progress i::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#eafff1;box-shadow:0 0 0 3px rgba(37,240,110,.25)}
+  .times{display:flex;justify-content:space-between;padding:6px 20px 0;font-size:10px;color:#72857b;font-variant-numeric:tabular-nums}
+  .controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 20px 6px}
+  .controls button{background:none;border:none;color:var(--text);cursor:default;display:grid;place-items:center;padding:0}
+  .controls svg{width:22px;height:22px}
+  .controls .play{width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -8px rgba(37,240,110,.6)}
+  .controls .play svg{width:20px;height:20px}
+  .lyric{padding:4px 20px 18px;text-align:center}
+  .lyric p{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:#dffbea}
+  .lyric span{display:block;font-size:11px;color:#6d8076;margin-top:4px}
+  .mini{
+    position:absolute;right:-68px;bottom:46px;width:206px;padding:12px;
+    border-radius:20px;background:rgba(18,26,21,.86);backdrop-filter:blur(16px);
+    border:1px solid var(--line-strong);box-shadow:0 24px 50px -18px rgba(0,0,0,.8);
+    display:flex;align-items:center;gap:11px;transform:rotate(-3deg);
+  }
+  .mini .m-art{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#123d2a,#0c2f5e 55%,#3a1c62);flex:none}
+  .mini strong{display:block;font-family:'Sora',sans-serif;font-size:12.5px;font-weight:600}
+  .mini small{font-size:10.5px;color:var(--muted)}
+  .mini .bars{display:flex;align-items:flex-end;gap:2px;margin-left:auto;height:18px}
+  .mini .bars i{width:2.5px;border-radius:9px;background:var(--accent);animation:bar 1s ease-in-out infinite alternate}
+  .mini .bars i:nth-child(2){animation-delay:.2s}.mini .bars i:nth-child(3){animation-delay:.4s}.mini .bars i:nth-child(4){animation-delay:.1s}
+  @keyframes bar{from{height:5px}to{height:17px}}
+  .float-badge{
+    position:absolute;left:-26px;top:64px;padding:10px 14px;border-radius:16px;
+    background:rgba(18,26,21,.86);border:1px solid var(--line-strong);backdrop-filter:blur(14px);
+    box-shadow:0 20px 44px -18px rgba(0,0,0,.8);display:flex;align-items:center;gap:9px;
+    font-size:11.5px;font-weight:600;transform:rotate(-2deg);
+  }
+  .float-badge .ic{width:28px;height:28px;border-radius:9px;background:rgba(37,240,110,.12);display:grid;place-items:center;color:var(--accent)}
+  .float-badge svg{width:15px;height:15px}
+
+  /* ── Stats strip ── */
+  .stats{position:relative;z-index:1;margin-top:8px}
+  .stats-inner{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+    overflow:hidden;
+  }
+  .stat{padding:24px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.13em;color:#7c9085;font-weight:600}
+  .stat strong{display:block;font-family:'Sora',sans-serif;font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .stat strong em{font-style:normal;color:var(--accent)}
+
+  /* ── Sections ── */
+  section{position:relative;padding:96px 0}
+  .sec-head{max-width:660px;margin-bottom:48px}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .sec-head h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+  .sec-head p{color:var(--muted);font-size:16.5px;margin-top:16px}
+
+  /* Features */
+  #fitur{padding-top:56px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    position:relative;padding:26px;border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);overflow:hidden;
+    transition:transform .25s,border-color .25s,background .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(37,240,110,.32);background:linear-gradient(180deg,rgba(37,240,110,.06),rgba(255,255,255,.015))}
+  .card .ic{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(37,240,110,.1);border:1px solid rgba(37,240,110,.2);color:var(--accent);margin-bottom:18px;
+  }
+  .card .ic svg{width:22px;height:22px}
+  .card h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+  .card.span-2{grid-column:span 2}
+  .card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .card .tags span{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#b9cabf}
+
+  /* Download */
+  #unduh{padding-top:32px}
+  .dl-shell{
+    position:relative;border-radius:30px;overflow:hidden;
+    background:
+      radial-gradient(120% 120% at 100% 0%,rgba(37,240,110,.16),transparent 52%),
+      linear-gradient(180deg,#101813,#0a0f0c);
+    border:1px solid var(--line-strong);
+  }
+  .dl-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:0}
+  .dl-left{padding:48px 44px;border-right:1px solid var(--line)}
+  .dl-app{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+  .dl-app img{width:74px;height:74px;border-radius:50%;box-shadow:0 14px 34px -12px rgba(37,240,110,.55)}
+  .dl-app h3{font-size:23px;font-weight:700}
+  .dl-app p{font-size:13.5px;color:var(--muted)}
+  .dl-left h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:12px}
+  .dl-left > p{color:var(--muted);font-size:15px;max-width:400px;margin-bottom:26px}
+  .dl-btn{width:100%;padding:18px 26px;font-size:16.5px}
+  .dl-sub{display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:12px;color:#72857b;flex-wrap:wrap}
+  .dl-sub span{display:flex;align-items:center;gap:5px}
+  .dl-sub svg{width:13px;height:13px;color:var(--accent)}
+  .dl-right{padding:40px 44px}
+  .file-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .file-head h4{font-family:'Sora',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em}
+  .pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(37,240,110,.12);color:var(--accent-2);border:1px solid rgba(37,240,110,.25)}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .spec{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .spec small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:#7c9085;font-weight:600}
+  .spec strong{display:block;font-size:14px;font-weight:600;margin-top:3px;word-break:break-word}
+  .hash{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:12px}
+  .hash div{min-width:0;flex:1}
+  .hash small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:#7c9085;font-weight:600;margin-bottom:2px}
+  .hash code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#c4d6ca;word-break:break-all;line-height:1.5}
+  .copy{background:rgba(255,255,255,.05);border:1px solid var(--line-strong);color:var(--text);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;flex:none;transition:background .2s}
+  .copy:hover{background:rgba(255,255,255,.1)}
+  .copy svg{width:14px;height:14px}
+  .steps{display:grid;gap:12px;margin-top:20px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step .num{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(37,240,110,.1);border:1px solid rgba(37,240,110,.22);color:var(--accent);display:grid;place-items:center;font-family:'Sora',sans-serif;font-size:12.5px;font-weight:700}
+  .step p{font-size:13.5px;color:var(--muted)}
+  .step p strong{color:var(--text);font-weight:600}
+  .warn{
+    margin-top:20px;padding:12px 14px;border-radius:12px;background:rgba(255,196,84,.07);
+    border:1px solid rgba(255,196,84,.2);font-size:12.5px;color:#e8cf9f;line-height:1.55;
+  }
+
+  /* FAQ */
+  .faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+  details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden;transition:border-color .2s}
+  details[open]{border-color:rgba(37,240,110,.28)}
+  summary{list-style:none;cursor:pointer;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Sora',sans-serif;font-weight:600;font-size:15.5px}
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--muted);transition:transform .25s,color .25s,border-color .25s;font-size:16px;line-height:1}
+  details[open] summary .plus{transform:rotate(45deg);color:var(--accent);border-color:rgba(37,240,110,.4)}
+  details p{padding:0 22px 20px;color:var(--muted);font-size:14.5px;max-width:700px}
+  details p code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:44px 0 54px;position:relative;z-index:1}
+  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+  .foot-brand p{color:var(--muted);font-size:13.5px;max-width:340px;margin-top:12px}
+  .foot-links{display:flex;gap:34px;flex-wrap:wrap}
+  .foot-col h5{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:#7c9085;font-weight:700;margin-bottom:12px}
+  .foot-col a,.foot-col span{display:block;font-size:13.5px;color:#b6c7bc;margin-bottom:8px;transition:color .2s}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#6f8278}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .mini .bars i{animation:none;height:12px}
+    html{scroll-behavior:auto}
+  }
+
+  /* Responsive */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero{padding:52px 0 64px}
+    .stage{min-height:500px}
+    .float-badge{left:2px}
+    .mini{right:-6px}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .dl-grid{grid-template-columns:1fr}
+    .dl-left{border-right:none;border-bottom:1px solid var(--line);padding:36px 28px}
+    .dl-right{padding:30px 28px 36px}
+  }
+  @media(max-width:760px){
+    .nav-links{
+      display:none;position:absolute;top:72px;left:16px;right:16px;
+      flex-direction:column;align-items:stretch;gap:4px;padding:12px;
+      background:rgba(12,17,14,.97);border:1px solid var(--line-strong);border-radius:18px;
+      box-shadow:0 24px 50px -16px rgba(0,0,0,.8);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 14px}
+    .nav-links .btn{margin-top:6px}
+    .menu-btn{display:flex}
+    .nav > .btn{display:none}
+    .stats-inner{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid var(--line)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+    section{padding:72px 0}
+    .features{grid-template-columns:1fr}
+    .card.span-2{grid-column:auto}
+    .phone{width:260px}
+    .float-badge{left:-6px;top:30px;font-size:10.5px;padding:8px 11px}
+    .mini{right:-10px;bottom:24px;width:184px;padding:10px}
+    .mini .m-art{width:36px;height:36px}
+    .specs{grid-template-columns:1fr 1fr}
+    .dl-left h2{font-size:27px}
+  }
+  @media(max-width:420px){
+    .stats-inner{grid-template-columns:1fr}
+    .stat{border-right:none!important;border-bottom:1px solid var(--line)!important}
+    .stat:last-child{border-bottom:none!important}
+    .float-badge{display:none}
+    .mini{right:-2px}
+  }
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="VELORA — Beranda">
+      <img src="assets/logo.png" alt="Logo VELORA">
+      <span>VELORA</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#unduh">Unduh</a>
+      <a href="#faq">FAQ</a>
+      <a href="#unduh" class="btn btn-primary" onclick="document.getElementById('navLinks').classList.remove('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+        Unduh APK
+      </a>
+    </nav>
+    <a href="#unduh" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+      Unduh APK
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-label="Perkenalan VELORA">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal"><span class="dot">V</span> Rilis terbaru · Versi 1.0.0 untuk Android</span>
+        <h1 class="reveal">Musik dengan <span class="grad">gayamu sendiri.</span></h1>
+        <p class="lead reveal">VELORA adalah pemutar musik Android dengan pengalaman YouTube Music yang bisa dipersonalisasi — dari lirik dan terjemahan, unduhan offline, sampai efek suara dan tampilan yang benar-benar milikmu.</p>
+        <div class="hero-cta reveal">
+          <a href="VELORA.apk" class="btn btn-primary" download="VELORA.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            Unduh VELORA.apk
+          </a>
+          <a href="#fitur" class="btn btn-ghost">Lihat fitur</a>
+        </div>
+        <div class="hero-meta reveal">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Gratis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Tanpa akun Play Store</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Android 8.0+</span>
+        </div>
+        <p class="platform-note reveal">Ukuran 43,8 MB · Package <code>com.velora.app</code> · Developer Bayu</p>
+      </div>
+
+      <div class="stage reveal" aria-hidden="true">
+        <div class="float-badge">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          Lirik tersinkron &amp; terjemahan
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="app-top">
+              <span class="app-brand"><img src="assets/logo.png" alt="">VELORA</span>
+              <span class="dots">•••</span>
+            </div>
+            <div class="art">
+              <div class="wave"><img src="assets/logo.png" alt=""></div>
+            </div>
+            <div class="track">
+              <div>
+                <h4>Midnight Drive</h4>
+                <p>VELORA Radio · Mix untukmu</p>
+              </div>
+              <span class="heart">♥</span>
+            </div>
+            <div class="progress"><i></i></div>
+            <div class="times"><span>1:42</span><span>4:05</span></div>
+            <div class="controls">
+              <button aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg></button>
+              <button class="play" aria-label="Putar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+              <button aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+            </div>
+            <div class="lyric">
+              <p>“Lampu kota melaju pelan…”</p>
+              <span>Terjemahan &amp; romanisasi lirik</span>
+            </div>
+          </div>
+        </div>
+        <div class="mini">
+          <span class="m-art"></span>
+          <div>
+            <strong>Midnight Drive</strong>
+            <small>Sedang diputar</small>
+          </div>
+          <span class="bars"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="wrap stats reveal">
+    <div class="stats-inner">
+      <div class="stat"><small>Versi</small><strong>1.0.0 <em>·</em> build 1</strong></div>
+      <div class="stat"><small>Ukuran APK</small><strong>43,8 MB</strong></div>
+      <div class="stat"><small>Minimal Android</small><strong>8.0 Oreo <em>(API 26)</em></strong></div>
+      <div class="stat"><small>Lisensi</small><strong>GPL v3.0</strong></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="fitur">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Fitur unggulan</span>
+        <h2>Semua yang kamu butuhkan untuk mendengarkan.</h2>
+        <p>Dari streaming dan library pribadi hingga studio lirik dan integrasi sosial — semuanya ada dalam satu aplikasi.</p>
+      </div>
+
+      <div class="features">
+        <article class="card span-2 reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Streaming YouTube Music &amp; library lengkap</h3>
+          <p>Login akun Google/YouTube Music atau lanjut sebagai tamu. Jelajahi beranda, Daily Discover, Moods &amp; Genres, Charts, podcast, dan halaman artis — lengkap dengan pencarian lagu, suara, lirik, dan lagu lokal di HP.</p>
+          <div class="tags"><span>YouTube Music</span><span>Daily Discover</span><span>Podcast</span><span>Pencarian suara</span><span>Charts</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+          <h3>Kualitas audio &amp; efek suara</h3>
+          <p>Atur kualitas audio, equalizer, efek pemrosesan suara, dan preferensi versi audio lainnya sesuai selera dan perangkatmu.</p>
+          <div class="tags"><span>Equalizer</span><span>Efek audio</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/></svg></div>
+          <h3>Lirik, romanisasi &amp; terjemahan</h3>
+          <p>Lirik tersinkron dengan romanisasi dan terjemahan AI, plus <strong style="color:var(--text);font-weight:600">Lyrics Studio</strong> untuk mengubah lirik menjadi gambar yang siap dibagikan.</p>
+          <div class="tags"><span>Lirik tersinkron</span><span>Terjemahan AI</span><span>Lyrics Studio</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg></div>
+          <h3>Unduh &amp; putar offline</h3>
+          <p>Simpan lagu untuk didengarkan tanpa internet. Kelola penyimpanan, cache, dan daftar unduhan langsung dari aplikasi.</p>
+          <div class="tags"><span>Mode offline</span><span>Manajemen cache</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Listen Together &amp; integrasi</h3>
+          <p>Dengarkan musik bareng teman, tampilkan aktivitas di Discord, catat scrobble ke Last.fm, dan sambungkan ke Google Cast atau Android Auto.</p>
+          <div class="tags"><span>Listen Together</span><span>Discord</span><span>Last.fm</span><span>Cast</span><span>Android Auto</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="5"/><path d="M10 5h4"/><circle cx="12" cy="13" r="2.5"/></svg></div>
+          <h3>Dynamic Island &amp; widget</h3>
+          <p>Tampilan now-playing bergaya Dynamic Island dan widget layar utama agar musik tetap dalam kendali tanpa membuka aplikasi.</p>
+          <div class="tags"><span>Dynamic Island</span><span>Widget</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3>Statistik, Recap &amp; streak</h3>
+          <p>Lihat kebiasaan mendengarkanmu: statistik, recap berkala, riwayat, dan listening streak harian yang membuat makin semangat mendengarkan.</p>
+          <div class="tags"><span>Stats</span><span>Recap</span><span>Streak</span><span>Riwayat</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.2 4.2 2.5 5.5V17a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-2.5C17.8 13.2 19 11.5 19 9a7 7 0 0 0-7-7Z"/><path d="M9 22h6"/></svg></div>
+          <h3>Tema, tampilan &amp; kustomisasi</h3>
+          <p>Pilih tema, gaya tombol, slider, latar player blur/solid, hingga mini-player baru. Atur beranda dan library sesuai caramu menikmati musik.</p>
+          <div class="tags"><span>Tema</span><span>Player baru</span><span>Mini-player</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Backup, restore &amp; privasi</h3>
+          <p>Cadangkan dan pulihkan data aplikasi, sinkronkan playlist dengan akun, dan nikmati kontrol privasi yang transparan untuk datamu.</p>
+          <div class="tags"><span>Backup lokal</span><span>Sinkron playlist</span><span>Privasi</span></div>
+        </article>
+
+        <article class="card span-2 reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg></div>
+          <h3>Alarm musik, sleep timer &amp; Poster Studio</h3>
+          <p>Bangun dengan lagu favorit lewat alarm musik, tidur nyaman dengan sleep timer, dan buat poster lagu keren dengan Poster Studio. Ada juga import playlist dari Spotify/Apple Music atau file CSV/M3U, pengenalan musik, dan banyak lagi.</p>
+          <div class="tags"><span>Alarm musik</span><span>Sleep timer</span><span>Poster Studio</span><span>Import Spotify</span><span>Music recognition</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="unduh">
+    <div class="wrap">
+      <div class="dl-shell reveal">
+        <div class="dl-grid">
+          <div class="dl-left">
+            <div class="dl-app">
+              <img src="assets/logo.png" alt="Ikon VELORA">
+              <div>
+                <h3>VELORA</h3>
+                <p>v1.0.0 · com.velora.app</p>
+              </div>
+            </div>
+            <h2>Siap dipasang di HP-mu.</h2>
+            <p>Unduh file APK di bawah, lalu instal seperti aplikasi Android biasa. Tidak perlu registrasi atau langganan.</p>
+            <a href="VELORA.apk" class="btn btn-primary dl-btn" download="VELORA.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              Unduh VELORA.apk · 43,8 MB
+            </a>
+            <div class="dl-sub">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Ditandatangani &amp; terverifikasi</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg> Gratis</span>
+            </div>
+          </div>
+
+          <div class="dl-right">
+            <div class="file-head">
+              <h4>Detail file</h4>
+              <span class="pill">Stabil · v1.0.0</span>
+            </div>
+            <div class="specs">
+              <div class="spec"><small>Nama file</small><strong>VELORA.apk</strong></div>
+              <div class="spec"><small>Ukuran</small><strong>43,8 MB (45.903.010 bytes)</strong></div>
+              <div class="spec"><small>Versi</small><strong>1.0.0 (versionCode 1)</strong></div>
+              <div class="spec"><small>Android minimal</small><strong>8.0 Oreo (API 26)</strong></div>
+              <div class="spec"><small>Target SDK</small><strong>Android 16 (API 36)</strong></div>
+              <div class="spec"><small>Developer</small><strong>Bayu · @xiao_bayu</strong></div>
+            </div>
+            <div class="hash">
+              <div>
+                <small>SHA-256</small>
+                <code id="sha">63301df2d82a26473f4d32272136bcc75f21f9367b74c26a62ade226df819fab</code>
+              </div>
+              <button class="copy" id="copyBtn" type="button" aria-label="Salin SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyTxt">Salin</span>
+              </button>
+            </div>
+
+            <div class="steps">
+              <div class="step"><span class="num">1</span><p><strong>Ketuk tombol unduh.</strong> File <code>VELORA.apk</code> akan tersimpan di folder Download.</p></div>
+              <div class="step"><span class="num">2</span><p><strong>Buka file APK.</strong> Jika diminta, aktifkan izin <em>Instal aplikasi tidak dikenal</em> untuk browser atau pengelola file.</p></div>
+              <div class="step"><span class="num">3</span><p><strong>Instal dan buka VELORA.</strong> Login dengan Google/YouTube Music, atau pilih lanjut tanpa akun.</p></div>
+            </div>
+            <div class="warn">Aplikasi ini dipasang di luar Google Play. Pastikan kamu mengunduh hanya dari halaman resmi ini dan mencocokkan SHA-256 di atas bila ragu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:48px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="kicker">Pertanyaan umum</span>
+        <h2>Masih ada yang ingin ditanyakan?</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal" open>
+          <summary>Apakah VELORA gratis? <span class="plus">+</span></summary>
+          <p>Ya, VELORA dapat diunduh dan digunakan secara gratis. Beberapa fitur tertentu mengikuti ketentuan akun YouTube Music atau layanan pihak ketiga yang kamu hubungkan (misalnya Spotify atau Last.fm).</p>
+        </details>
+        <details class="reveal">
+          <summary>Apakah butuh akun Google atau YouTube Music? <span class="plus">+</span></summary>
+          <p>Tidak wajib. Kamu bisa memilih <em>lanjut tanpa akun</em> untuk memakai aplikasi tanpa login. Untuk sinkronisasi library dan playlist dengan YouTube Music, login dengan akun Google/YouTube Music.</p>
+        </details>
+        <details class="reveal">
+          <summary>Kenapa HP menolak memasang APK-nya? <span class="plus">+</span></summary>
+          <p>Android secara bawaan memblokir pemasangan dari sumber tidak dikenal. Saat membuka file APK, ikuti petunjuk untuk mengizinkan instalasi dari browser atau aplikasi pengelola file yang kamu pakai, lalu coba instal lagi.</p>
+        </details>
+        <details class="reveal">
+          <summary>Apakah VELORA terhubung dengan YouTube atau Google? <span class="plus">+</span></summary>
+          <p>Tidak. VELORA adalah aplikasi independen buatan Bayu dan tidak berafiliasi dengan, disponsori, atau disetujui oleh YouTube, Google, atau Spotify. Nama dan merek milik masing-masing pemiliknya.</p>
+        </details>
+        <details class="reveal">
+          <summary>Bagaimana cara memverifikasi file unduhan? <span class="plus">+</span></summary>
+          <p>Bandingkan nilai SHA-256 file <code>VELORA.apk</code> yang kamu unduh dengan hash yang tertera di bagian unduhan. Hash yang benar adalah <code>63301df2…19fab</code>. Kamu bisa memakai aplikasi pemeriksa checksum di Android atau komputer.</p>
+        </details>
+        <details class="reveal">
+          <summary>Apakah data saya aman? <span class="plus">+</span></summary>
+          <p>VELORA menyimpan pengaturan dan data aplikasi di perangkatmu. Kredensial login diproses melalui halaman resmi Google/Spotify dan tidak dibaca oleh aplikasi. Kamu bisa mencadangkan atau memulihkan data lewat fitur backup.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><img src="assets/logo.png" alt="Logo VELORA"><span>VELORA</span></a>
+        <p>Pemutar musik Android yang dibuat dengan hati oleh Bayu. Musik sesuai seleramu, di perangkatmu sendiri.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Halaman</h5>
+          <a href="#fitur">Fitur</a>
+          <a href="#unduh">Unduh APK</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h5>Developer</h5>
+          <span>Bayu</span>
+          <a href="https://www.tiktok.com/@xiao_bayu" target="_blank" rel="noopener">TikTok @xiao_bayu</a>
+        </div>
+        <div class="foot-col">
+          <h5>Info aplikasi</h5>
+          <span>Versi 1.0.0</span>
+          <span>Package com.velora.app</span>
+          <span>Lisensi GPL v3.0</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> VELORA · Dibuat oleh Bayu.</span>
+      <span>Aplikasi independen. Tidak berafiliasi dengan YouTube, Google, atau Spotify.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header border on scroll
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.addEventListener('click', (e) => {
+    if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  // Copy SHA-256
+  const copyBtn = document.getElementById('copyBtn');
+  const copyTxt = document.getElementById('copyTxt');
+  copyBtn.addEventListener('click', async () => {
+    const text = document.getElementById('sha').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyTxt.textContent = 'Tersalin!';
+    setTimeout(() => { copyTxt.textContent = 'Salin'; }, 1800);
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
