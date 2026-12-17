@@ -87,6 +87,11 @@
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(37,240,110,.65),inset 0 1px 0 rgba(255,255,255,.35)}
   .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--text)}
   .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-windows{
+    background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.35);color:#dcebff;
+    padding:16px 28px;font-size:16px;
+  }
+  .btn-windows:hover{transform:translateY(-2px);background:rgba(96,165,250,.18);border-color:rgba(96,165,250,.55)}
   .nav .btn{padding:10px 18px;font-size:14px}
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer}
   .menu-btn svg{width:20px;height:20px}
@@ -414,12 +419,12 @@
         <p class="lead reveal">VELORA adalah pemutar musik dengan pengalaman YouTube Music yang bisa dipersonalisasi — dari lirik dan terjemahan, unduhan offline, sampai efek suara dan tampilan yang benar-benar milikmu. Tersedia untuk Android, dan bisa dipakai di Windows lewat emulator Android.</p>
         <div class="hero-cta reveal">
           <a href="VELORA.apk" class="btn btn-primary" download="VELORA.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-            Unduh untuk Android
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 1 0-.66-.38l-1.86 3.23A8.24 8.24 0 0 0 12 8.1c-1.78 0-3.44.56-4.92 1.05L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A7.9 7.9 0 0 0 3 16v.75c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75V16a7.9 7.9 0 0 0-3.4-6.52ZM8.5 14a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm7 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"/></svg>
+            Download untuk Android
           </a>
-          <a href="#windows" class="btn btn-ghost">
+          <a href="#windows" class="btn btn-windows">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3 10.2 4.3v7.1H3V5.3Zm0 13.4 7.2 1V12.6H3v6.1Zm7.9 1.1L21 21.3V12.6H10.9v7.2Zm0-15.6v7.2H21V2.7l-10.1 1.5Z"/></svg>
-            Unduh untuk Windows
+            Download untuk Windows
           </a>
         </div>
         <div class="hero-meta reveal">
@@ -598,8 +603,8 @@
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 1 0-.66-.38l-1.86 3.23A8.24 8.24 0 0 0 12 8.1c-1.78 0-3.44.56-4.92 1.05L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A7.9 7.9 0 0 0 3 16v.75c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75V16a7.9 7.9 0 0 0-3.4-6.52ZM8.5 14a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm7 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM3.75 8.5c-.41 0-.75.34-.75.75v5.5a.75.75 0 0 0 1.5 0v-5.5c0-.41-.34-.75-.75-.75Zm16.5 0c-.41 0-.75.34-.75.75v5.5a.75.75 0 0 0 1.5 0v-5.5c0-.41-.34-.75-.75-.75ZM5.25 18c0 .41.34.75.75.75H8v2.5c0 .41.34.75.75.75h.5c.41 0 .75-.34.75-.75v-2.5h4v2.5c0 .41.34.75.75.75h.5c.41 0 .75-.34.75-.75v-2.5h2c.41 0 .75-.34.75-.75v-7H5.25v7Z"/></svg>
                 </span>
                 <span class="ptxt">
-                  <strong>Android</strong>
-                  <small>Unduh APK · Android 8.0+</small>
+                  <strong>Download untuk Android</strong>
+                  <small>File APK langsung · Android 8.0+</small>
                 </span>
                 <span class="parr" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
@@ -611,8 +616,8 @@
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.3 10.2 4.3v7.1H3V5.3Zm0 13.4 7.2 1V12.6H3v6.1Zm7.9 1.1L21 21.3V12.6H10.9v7.2Zm0-15.6v7.2H21V2.7l-10.1 1.5Z"/></svg>
                 </span>
                 <span class="ptxt">
-                  <strong>Windows</strong>
-                  <small>Unduh APK + jalankan via emulator Android</small>
+                  <strong>Download untuk Windows</strong>
+                  <small>Unduh APK lalu jalankan lewat emulator Android</small>
                 </span>
                 <span class="parr" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
